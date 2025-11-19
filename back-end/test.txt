@@ -1,0 +1,33 @@
+import xlsx from "xlsx";
+import { generateQRCode } from "../utils/qrGenerator"; // adjust path as needed
+import QRModel from "../models/QRModel"; // your Mongoose model
+
+export const createQRList = async (req, res) => {
+  try {
+    // Parse Excel or CSV file
+    const workbook = xlsx.read(req.file.buffer, { type: "buffer" });
+    const sheetName = workbook.SheetNames[0];
+    const sheetData = xlsx.utils.sheet_to_json(workbook.Sheets[sheetName]);
+
+    // Transform each row with QR code
+    const qrEntries = await Promise.all(
+      sheetData.map(async (row) => {
+        const qrPayload = JSON.stringify(row); // or customize fields
+        const qrCodeBuffer = await generateQRCode(qrPayload);
+
+        return {
+          ...row,
+          qrCode: qrCodeBuffer.toString("base64"), // store as base64 string
+        };
+      })
+    );
+
+    // Save to MongoDB
+    await QRModel.insertMany(qrEntries);
+
+    res.json({ message: "QR list created and saved", data: qrEntries });
+  } catch (err) {
+    console.error("Error processing file:", err);
+    res.status(500).json({ error: "Failed to process and save QR list" });
+  }
+};

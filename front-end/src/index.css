@@ -1,0 +1,53 @@
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  background: linear-gradient(to bottom left, #0841c9, #001f3f, #000814);
+  color: white;
+  font-family: "Orbitron", sans-serif;
+}
+
+.navbar {
+  width: 100% !important;
+}
+
+.logo-large{
+  width:400px;
+  height:250px;
+  padding-bottom: 0px;
+}
+
+.brand-logo{
+  width: 100px;
+}
+
+.view-board {
+  height: 500px;
+  width: 480px;
+  position: relative;
+}
+
+.view-slide {
+  min-height: 556px;
+  width: 480px;
+  background-color: transparent;
+  position: absolute;
+  transition: 0.5s;
+  backdrop-filter: blur(10px); /* key to the glass effect */
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 30px;
+}
+
+.main-color {
+  background: #021f59;
+}
+
+.glass {
+  backdrop-filter: blur(10px); /* key to the glass effect */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
