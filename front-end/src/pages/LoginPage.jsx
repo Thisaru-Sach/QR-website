@@ -17,8 +17,8 @@ function LoginPage() {
         e.preventDefault();
         console.log(userName);
         console.log(password);
-        if (password==="123" && userName === "123") {
-            navigate("/check");
+        if (password==="123" && userName === "algo") {
+            navigate("/reg");
         }
     }
 

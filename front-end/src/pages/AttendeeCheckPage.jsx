@@ -3,7 +3,7 @@ import Footer from "../components/Footer.jsx";
 import QRScanner from "../components/QRScanner.jsx";
 import Counts from "../components/Counts.jsx";
 
-function AttendeeRegPage() {
+function AttendeeCheckPage() {
   return (
     <>
       <div>
@@ -18,4 +18,4 @@ function AttendeeRegPage() {
   );
 }
 
-export default AttendeeRegPage;
+export default AttendeeCheckPage;
